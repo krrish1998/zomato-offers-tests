@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Zomato Offer Tests" verbose="1" parallel="none">
+    <test name="All">
+        <classes>
+            <class name="cases.CartHappyPathTests"/>
+            <class name="cases.CartOfferEdgeCasesTests"/>
+            <class name="integration.CartOfferIT"/>
+        </classes>
+    </test>
+</suite>
