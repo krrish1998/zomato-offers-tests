@@ -13,8 +13,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public class OfferController {
 
     private final UserSegmentService userSegmentService;
-
-    // store multiple offers per restaurant
     private final Map<Integer, List<Map<String, Object>>> offersByRestaurant = new ConcurrentHashMap<>();
 
     public OfferController(UserSegmentService userSegmentService) {
@@ -23,7 +21,6 @@ public class OfferController {
 
     @PostMapping("/offer")
     public ResponseEntity<?> addOffer(@RequestBody Map<String, Object> offer) {
-        // --- basic validation ---
         if (!offer.containsKey("restaurant_id") || !offer.containsKey("offer_type")
                 || !offer.containsKey("offer_value") || !offer.containsKey("customer_segment")) {
             return ResponseEntity.badRequest().body(Map.of("error", "validation_error"));
@@ -46,7 +43,6 @@ public class OfferController {
 
     @PostMapping("/cart/apply_offer")
     public ResponseEntity<?> applyOffer(@RequestBody Map<String, Object> cart) {
-        // --- validation ---
         if (!cart.containsKey("cart_value") || !cart.containsKey("user_id") || !cart.containsKey("restaurant_id")) {
             return ResponseEntity.badRequest().body(Map.of("error", "validation_error"));
         }
@@ -57,10 +53,8 @@ public class OfferController {
         int userId = ((Number) cart.get("user_id")).intValue();
         int restaurantId = ((Number) cart.get("restaurant_id")).intValue();
 
-        // fetch user segment (may throw UpstreamException -> handled globally as 503)
         String userSegment = userSegmentService.fetchSegmentForUserOrThrow(userId);
         if (userSegment == null) {
-            // if upstream returned 200 with null/empty segment, treat as no discount
             return ResponseEntity.ok(Map.of("cart_value", scale2(cartValue).doubleValue()));
         }
 

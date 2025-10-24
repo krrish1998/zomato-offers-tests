@@ -4,7 +4,7 @@
         <classes>
             <class name="cases.CartHappyPathTests"/>
             <class name="cases.CartOfferEdgeCasesTests"/>
-            <class name="integration.CartOfferIT"/>
+            <class name="cases.CartOfferIntegrationTest"/>
         </classes>
     </test>
 </suite>

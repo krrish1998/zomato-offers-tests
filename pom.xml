@@ -117,6 +117,11 @@
           <suiteXmlFiles>
             <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
           </suiteXmlFiles>
+          <systemPropertyVariables>
+            <app.base>http://localhost:8080</app.base>
+            <mock.base>http://localhost:1080</mock.base>
+          </systemPropertyVariables>
+          <useModulePath>false</useModulePath>
 
           <!-- Fallback includes (helpful if you also run without suite) -->
           <includes>
